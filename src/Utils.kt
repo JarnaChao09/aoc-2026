@@ -6,7 +6,9 @@ import kotlin.io.path.readText
 /**
  * Reads lines from the given input txt file.
  */
-fun readInput(name: String) = Path("src/$name.txt").readText().trim().lines()
+fun readInput(name: String) = Path("inputs/$name.txt").readText().trim().lines()
+
+fun List<Int>.product(): Int = fold(1) { acc, e -> acc * e }
 
 /**
  * Converts string to md5 hash.
