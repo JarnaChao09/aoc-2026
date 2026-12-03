@@ -47,6 +47,25 @@ fun main() {
         return ret
     }
 
+    fun maxDistance1(program: String): Int = program
+        .map {
+            (cycle[it]!! - 1).mod(6) + 1
+        }
+        .sortedDescending()
+        .fold(0) { acc, n ->
+            acc + (n - acc.mod(6) - 1).mod(6) + 1
+        }
+
+    fun maxDistance2(program: String): Int = "r$program"
+        .map {
+            (cycle[it]!! - 1).mod(6) + 1
+        }
+        .sortedDescending()
+        .zipWithNext()
+        .sumOf { (p, n) ->
+            (n - p - 1).mod(6) + 1
+        }
+
     val part1TestInputs = readInput("Day02_test")
     val part2TestInputs = readInput("Day02_test2")
     val input = readInput("Day02").single()
@@ -59,7 +78,11 @@ fun main() {
 
     part2TestInputs.forEach {
         println(rearrange(it))
+        println(maxDistance1(it))
+        println(maxDistance2(it))
     }
 
     rearrange(input).println()
+    maxDistance1(input).println()
+    maxDistance2(input).println()
 }
